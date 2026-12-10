@@ -1,27 +1,32 @@
 # 💧 Water Potability Prediction Using Machine Learning
 
 ## 📌 Project Overview
-Access to safe drinking water is essential for human health. Water quality is usually assessed through laboratory analysis of parameters such as pH, Hardness and Turbidity. This study explores whether machine learning can support this assessment.
+Access to safe drinking water is essential for human health. This study applies machine learning techniques to physicochemical water quality parameters in order to classify water samples as **Potable** or **Non-Potable**.
 
 ## 🎯 Objective
-To evaluate and compare several machine learning models for predicting water potability from nine physicochemical parameters and to interpret the results from an environmental point of view.
+To evaluate and compare several machine learning models for predicting water potability from nine physicochemical parameters, to select the model with the best overall performance and to interpret the results from an environmental point of view.
 
 ## 📊 Dataset
 The [Water Quality](https://www.kaggle.com/datasets/adityakadiwal/water-potability) dataset by Aditya Kadiwal (Kaggle) contains 3,276 water samples:
+
 - **Features:** ph, Hardness, Solids, Chloramines, Sulfate, Conductivity, Organic_carbon, Trihalomethanes and Turbidity
 - **Target variable (Potability):** 1 = Potable, 0 = Non-Potable
 
 ## ⚙️ Methodology
-1. Exploratory Data Analysis (EDA)
-2. Data Quality Assessment
-3. Data Preprocessing (median imputation, outlier handling and feature engineering)
-4. Dataset Preparation for Modelling (stratified 80/20 split and standardisation)
-5. Model Selection and Training
-6. Model Evaluation
-7. Model Optimisation (Grid Search)
-8. Model Interpretation (feature importance and comparison with the EU and WHO drinking water guidelines)
+The study follows these chapters of the notebook:
+
+5. Exploratory Data Analysis (EDA)
+6. Data Quality Assessment
+7. Data Preprocessing
+8. Dataset Preparation for Modelling
+9. Model Selection and Training
+10. Model Evaluation
+11. Model Optimisation
+12. Model Interpretation
 
 ## 🤖 Machine Learning Models
+The following machine learning models were trained and compared:
+
 - Logistic Regression (LR)
 - K-Nearest Neighbors (KNN)
 - Support Vector Machine (SVM)
@@ -29,7 +34,15 @@ The [Water Quality](https://www.kaggle.com/datasets/adityakadiwal/water-potabili
 - Random Forest (RF)
 
 ## 📏 Evaluation Metrics
-Accuracy, Precision, Recall, F1-score (main metric), ROC-AUC, Generalisation Gap and Cross-Validation Accuracy.
+The performance of the models was evaluated using the following metrics:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- Generalisation Gap
+- Cross-Validation Accuracy
 
 ## 🔍 Key Insights
 - All parameters overlap strongly between Potable and Non-Potable samples, so no single parameter can classify water on its own.
@@ -46,7 +59,7 @@ Accuracy, Precision, Recall, F1-score (main metric), ROC-AUC, Generalisation Gap
 | ROC-AUC | 0.650 |
 | CV Accuracy | 0.673 |
 
-Its performance is moderate and its overfitting risk is high. In addition, the Potable and Non-Potable classes of the dataset do not follow the drinking water guidelines, so the model should not replace laboratory analysis.
+Its performance is moderate and its overfitting risk is high. In addition, the Potable and Non-Potable classes of the dataset do not follow the drinking water guidelines, so the model should not replace the assessment of water quality against these guidelines.
 
 ## ⚠️ Limitations
 - The source of the dataset is not documented, and the relationship between Solids and Conductivity suggests that the data may be synthetic.
@@ -60,7 +73,7 @@ Its performance is moderate and its overfitting risk is high. In addition, the P
 - `LICENSE`: usage terms
 
 ## ▶️ How to Run
-Python 3.11 with pandas, numpy, matplotlib, seaborn, statsmodels and scikit-learn. Place the CSV and PNG files in the same folder as the notebook and run all cells. Hyperparameter Tuning may take about 10 minutes.
+Python 3.11 with pandas, numpy, matplotlib, seaborn, statsmodels and scikit-learn. Place the CSV and PNG files in the same folder as the notebook and run all cells. 
 
 ## 👩‍🔬 Author
 **Anany Casas Manosalva**, Environmental Engineer, MSc in Data Analytics
